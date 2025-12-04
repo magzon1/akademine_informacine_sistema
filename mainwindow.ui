@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFailas">
+    <property name="title">
+     <string>Failas</string>
+    </property>
+    <addaction name="actionBaigti"/>
+   </widget>
+   <widget class="QMenu" name="menuStudentai">
+    <property name="title">
+     <string>Studentai</string>
+    </property>
+    <addaction name="actionStudentai"/>
+   </widget>
+   <widget class="QMenu" name="menuDestytojai">
+    <property name="title">
+     <string>Dėstytojai</string>
+    </property>
+    <addaction name="actionDestytojai"/>
+   </widget>
+   <widget class="QMenu" name="menuPazymiai">
+    <property name="title">
+     <string>Pažymiai</string>
+    </property>
+    <addaction name="actionPazymiai"/>
+   </widget>
+   <widget class="QMenu" name="menuApie">
+    <property name="title">
+     <string>Apie</string>
+    </property>
+    <addaction name="actionApie"/>
+   </widget>
+   <widget class="QMenu" name="menuAdmin">
+    <property name="title">
+     <string>Adminas</string>
+    </property>
+    <addaction name="actionGrupes"/>
+    <addaction name="actionDalykai"/>
+   </widget>
+   <addaction name="menuFailas"/>
+   <addaction name="menuStudentai"/>
+   <addaction name="menuDestytojai"/>
+   <addaction name="menuPazymiai"/>
+   <addaction name="menuAdmin"/>
+   <addaction name="menuApie"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionBaigti">
+   <property name="text">
+    <string>Baigti</string>
+   </property>
+  </action>
+  <action name="actionApie">
+   <property name="text">
+    <string>Apie programą</string>
+   </property>
+  </action>
+  <action name="actionStudentai">
+   <property name="text">
+    <string>Studentai</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionDestytojai">
+   <property name="text">
+    <string>Dėstytojai</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionGrupes">
+   <property name="text">
+    <string>Grupės</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionDalykai">
+   <property name="text">
+    <string>Dalykai</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionPazymiai">
+   <property name="text">
+    <string>Pažymiai</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionDalykai_2">
+   <property name="text">
+    <string>Dalykai</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
