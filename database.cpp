@@ -1,5 +1,4 @@
 #include "database.h"
-
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlError>
@@ -9,6 +8,7 @@
 
 bool Database::init()
 {
+    // Atidarome SQLite duomenų bazę
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName("praktika.db");
 
@@ -18,6 +18,8 @@ bool Database::init()
     }
 
     QSqlQuery q;
+
+    // ============== USERS lentelė ==============
     if (!q.exec(
             "CREATE TABLE IF NOT EXISTS users ("
             "    id       INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -30,6 +32,47 @@ bool Database::init()
         return false;
     }
 
+    // ============== STUDENTS lentelė ==============
+    if (!q.exec(
+            "CREATE TABLE IF NOT EXISTS students ("
+            "    id         INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "    first_name TEXT NOT NULL,"
+            "    last_name  TEXT NOT NULL,"
+            "    group_name TEXT NOT NULL"
+            ")"
+            )) {
+        qDebug() << "CREATE TABLE students error:" << q.lastError();
+        return false;
+    }
+
+    // ============== TEACHERS lentelė ==============
+    if (!q.exec(
+            "CREATE TABLE IF NOT EXISTS teachers ("
+            "    id         INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "    first_name TEXT NOT NULL,"
+            "    last_name  TEXT NOT NULL,"
+            "    subject    TEXT NOT NULL"
+            ")"
+            )) {
+        qDebug() << "CREATE TABLE teachers error:" << q.lastError();
+        return false;
+    }
+
+    // ============== GRADES lentelė ==============
+    if (!q.exec(
+            "CREATE TABLE IF NOT EXISTS grades ("
+            "    id      INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "    student TEXT NOT NULL,"
+            "    subject TEXT NOT NULL,"
+            "    teacher TEXT NOT NULL,"
+            "    grade   INTEGER NOT NULL"
+            ")"
+            )) {
+        qDebug() << "CREATE TABLE grades error:" << q.lastError();
+        return false;
+    }
+
+    // ============== Default vartotojai ==============
     struct UserRow {
         QString username;
         QString password;
@@ -57,6 +100,11 @@ bool Database::init()
         }
     }
 
-    qDebug() << "Database ready.";
+    qDebug() << "Database schema created successfully!";
+    qDebug() << "Default users:";
+    qDebug() << "  - admin/admin (Admin)";
+    qDebug() << "  - teacher/teacher (Teacher)";
+    qDebug() << "  - student/student (Student)";
+
     return true;
 }

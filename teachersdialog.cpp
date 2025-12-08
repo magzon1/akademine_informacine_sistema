@@ -44,14 +44,20 @@ void TeachersDialog::refreshTable()
 {
     ui->tableTeachers->setRowCount(0);
 
-    QSqlQuery q("SELECT first_name, last_name, subject FROM teachers");
+    // PATAISYTA: išsaugome ID
+    QSqlQuery q("SELECT id, first_name, last_name, subject FROM teachers");
     int row = 0;
 
     while (q.next()) {
         ui->tableTeachers->insertRow(row);
-        ui->tableTeachers->setItem(row, 0, new QTableWidgetItem(q.value(0).toString()));
-        ui->tableTeachers->setItem(row, 1, new QTableWidgetItem(q.value(1).toString()));
-        ui->tableTeachers->setItem(row, 2, new QTableWidgetItem(q.value(2).toString()));
+
+        // ID saugome UserRole (paslėptas)
+        QTableWidgetItem *firstItem = new QTableWidgetItem(q.value(1).toString());
+        firstItem->setData(Qt::UserRole, q.value(0).toInt());
+
+        ui->tableTeachers->setItem(row, 0, firstItem);
+        ui->tableTeachers->setItem(row, 1, new QTableWidgetItem(q.value(2).toString()));
+        ui->tableTeachers->setItem(row, 2, new QTableWidgetItem(q.value(3).toString()));
         ++row;
     }
 }
@@ -81,17 +87,15 @@ void TeachersDialog::on_btnAdd_clicked()
     if (!ok3 || subject.trimmed().isEmpty())
         return;
 
-    QString firstEsc   = first.trimmed().replace("'", "''");
-    QString lastEsc    = last.trimmed().replace("'", "''");
-    QString subjectEsc = subject.trimmed().replace("'", "''");
-
-    QString sql = QString(
-                      "INSERT INTO teachers(first_name, last_name, subject) "
-                      "VALUES('%1', '%2', '%3')")
-                      .arg(firstEsc, lastEsc, subjectEsc);
-
+    // PATAISYTA: naudojame prepare + bindValue (saugiau)
     QSqlQuery q;
-    if (!q.exec(sql)) {
+    q.prepare("INSERT INTO teachers(first_name, last_name, subject) "
+              "VALUES(?, ?, ?)");
+    q.addBindValue(first.trimmed());
+    q.addBindValue(last.trimmed());
+    q.addBindValue(subject.trimmed());
+
+    if (!q.exec()) {
         QMessageBox::warning(
             this, "Klaida",
             "Nepavyko įrašyti dėstytojo į DB:\n" + q.lastError().text()
@@ -102,37 +106,84 @@ void TeachersDialog::on_btnAdd_clicked()
     refreshTable();
 }
 
-
-
+// PATAISYTA: pridėta Edit funkcija
 void TeachersDialog::on_btnEdit_clicked()
 {
+    int id = currentTeacherId();
+    if (id < 0) {
+        QMessageBox::warning(this, "Redagavimas",
+                             "Pasirinkite dėstytoją iš sąrašo.");
+        return;
+    }
 
+    int row = ui->tableTeachers->currentRow();
+    QString curFirst = ui->tableTeachers->item(row, 0)->text();
+    QString curLast  = ui->tableTeachers->item(row, 1)->text();
+    QString curSubject = ui->tableTeachers->item(row, 2)->text();
+
+    bool ok1 = false, ok2 = false, ok3 = false;
+
+    QString first = QInputDialog::getText(
+        this, "Redaguoti dėstytoją",
+        "Vardas:", QLineEdit::Normal,
+        curFirst, &ok1);
+    if (!ok1 || first.trimmed().isEmpty())
+        return;
+
+    QString last = QInputDialog::getText(
+        this, "Redaguoti dėstytoją",
+        "Pavardė:", QLineEdit::Normal,
+        curLast, &ok2);
+    if (!ok2 || last.trimmed().isEmpty())
+        return;
+
+    QString subject = QInputDialog::getText(
+        this, "Redaguoti dėstytoją",
+        "Dėstomas dalykas:", QLineEdit::Normal,
+        curSubject, &ok3);
+    if (!ok3 || subject.trimmed().isEmpty())
+        return;
+
+    QSqlQuery q;
+    q.prepare("UPDATE teachers "
+              "SET first_name = :f, last_name = :l, subject = :s "
+              "WHERE id = :id");
+    q.bindValue(":f", first.trimmed());
+    q.bindValue(":l", last.trimmed());
+    q.bindValue(":s", subject.trimmed());
+    q.bindValue(":id", id);
+
+    if (!q.exec()) {
+        QMessageBox::warning(this, "Klaida",
+                             "Nepavyko atnaujinti dėstytojo DB:\n"
+                                 + q.lastError().text());
+        return;
+    }
+
+    refreshTable();
 }
 
 void TeachersDialog::on_btnDelete_clicked()
 {
-    int row = ui->tableTeachers->currentRow();
-    if (row < 0) {
+    int id = currentTeacherId();
+    if (id < 0) {
         QMessageBox::warning(
             this, "Šalinimas",
             "Pasirinkite dėstytoją iš sąrašo.");
         return;
     }
 
-    QString firstName = ui->tableTeachers->item(row, 0)->text();
-    QString lastName  = ui->tableTeachers->item(row, 1)->text();
-    QString subject   = ui->tableTeachers->item(row, 2)->text();
+    auto reply = QMessageBox::question(
+        this, "Šalinimas",
+        "Ar tikrai norite pašalinti pasirinktą dėstytoją?",
+        QMessageBox::Yes | QMessageBox::No);
+
+    if (reply != QMessageBox::Yes)
+        return;
 
     QSqlQuery q;
-    q.prepare(
-        "DELETE FROM teachers "
-        "WHERE first_name = :first_name "
-        "  AND last_name  = :last_name "
-        "  AND subject    = :subject"
-        );
-    q.bindValue(":first_name", firstName);
-    q.bindValue(":last_name",  lastName);
-    q.bindValue(":subject",    subject);
+    q.prepare("DELETE FROM teachers WHERE id = :id");
+    q.bindValue(":id", id);
 
     if (!q.exec()) {
         QMessageBox::warning(
@@ -144,4 +195,21 @@ void TeachersDialog::on_btnDelete_clicked()
     }
 
     refreshTable();
+}
+
+// NAUJA: helper funkcija gauti DB ID
+int TeachersDialog::currentTeacherId() const
+{
+    if (!ui || !ui->tableTeachers)
+        return -1;
+
+    int row = ui->tableTeachers->currentRow();
+    if (row < 0)
+        return -1;
+
+    QTableWidgetItem *item = ui->tableTeachers->item(row, 0);
+    if (!item)
+        return -1;
+
+    return item->data(Qt::UserRole).toInt();
 }

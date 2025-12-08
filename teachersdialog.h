@@ -34,6 +34,8 @@ private:
 
     QVector<TeacherRecord> teachers;
 
+    int currentTeacherId() const;
+
     void refreshTable();
     void applyRolePermissions();
 };
