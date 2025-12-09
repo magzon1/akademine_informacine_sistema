@@ -20,10 +20,6 @@ GradesDialog::GradesDialog(const QString &role,
 {
     ui->setupUi(this);
 
-    connect(ui->editFilter
-        , &QLineEdit::textChanged,
-            this, &GradesDialog::onSearchTextChanged);
-
     setWindowTitle("Pažymiai");
 
     ui->tableGrades->setColumnCount(3);
@@ -68,44 +64,6 @@ void GradesDialog::refreshTable()
 void GradesDialog::onFilterChanged()
 {
     refreshTable();
-}
-
-void GradesDialog::onSearchTextChanged()
-{
-    QString filter = ui->editFilter->text().trimmed();
-    QString fl = filter.toLower();
-
-    if (filter.isEmpty()) {
-        for (int row = 0; row < ui->tableGrades->rowCount(); ++row) {
-            ui->tableGrades->setRowHidden(row, false);
-        }
-        return;
-    }
-
-    for (int row = 0; row < ui->tableGrades->rowCount(); ++row) {
-        bool visible = false;
-
-        if (QTableWidgetItem *it = ui->tableGrades->item(row, 0)) {
-            if (it->text().toLower().contains(fl))
-                visible = true;
-        }
-
-        if (!visible) {
-            if (QTableWidgetItem *it = ui->tableGrades->item(row, 1)) {
-                if (it->text().toLower().contains(fl))
-                    visible = true;
-            }
-        }
-
-        if (!visible) {
-            if (QTableWidgetItem *it = ui->tableGrades->item(row, 2)) {
-                if (it->text().toLower().contains(fl))
-                    visible = true;
-            }
-        }
-
-        ui->tableGrades->setRowHidden(row, !visible);
-    }
 }
 
 void GradesDialog::on_btnAdd_clicked()

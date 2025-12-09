@@ -34,7 +34,6 @@ private slots:
     void on_btnAdd_clicked();
     void on_btnEdit_clicked();
     void on_btnDelete_clicked();
-    void onSearchTextChanged();
 
 private:
     Ui::StudentsDialog *ui;

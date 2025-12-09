@@ -7,6 +7,7 @@
 #include <QInputDialog>
 #include <QHeaderView>
 #include <QDebug>
+#include <QTableWidgetItem>
 
 TeachersDialog::TeachersDialog(const QString &role, QWidget *parent)
     : QDialog(parent)
@@ -28,6 +29,7 @@ TeachersDialog::TeachersDialog(const QString &role, QWidget *parent)
         );
     ui->tableTeachers->horizontalHeader()
         ->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tableTeachers->verticalHeader()->setVisible(false);
     ui->tableTeachers->setSelectionBehavior(QAbstractItemView::SelectRows);
     ui->tableTeachers->setSelectionMode(QAbstractItemView::SingleSelection);
     ui->tableTeachers->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -44,14 +46,12 @@ void TeachersDialog::refreshTable()
 {
     ui->tableTeachers->setRowCount(0);
 
-    // PATAISYTA: išsaugome ID
     QSqlQuery q("SELECT id, first_name, last_name, subject FROM teachers");
     int row = 0;
 
     while (q.next()) {
         ui->tableTeachers->insertRow(row);
 
-        // ID saugome UserRole (paslėptas)
         QTableWidgetItem *firstItem = new QTableWidgetItem(q.value(1).toString());
         firstItem->setData(Qt::UserRole, q.value(0).toInt());
 
@@ -87,7 +87,6 @@ void TeachersDialog::on_btnAdd_clicked()
     if (!ok3 || subject.trimmed().isEmpty())
         return;
 
-    // PATAISYTA: naudojame prepare + bindValue (saugiau)
     QSqlQuery q;
     q.prepare("INSERT INTO teachers(first_name, last_name, subject) "
               "VALUES(?, ?, ?)");
@@ -106,7 +105,6 @@ void TeachersDialog::on_btnAdd_clicked()
     refreshTable();
 }
 
-// PATAISYTA: pridėta Edit funkcija
 void TeachersDialog::on_btnEdit_clicked()
 {
     int id = currentTeacherId();
@@ -117,6 +115,14 @@ void TeachersDialog::on_btnEdit_clicked()
     }
 
     int row = ui->tableTeachers->currentRow();
+
+    if (!ui->tableTeachers->item(row, 0) ||
+        !ui->tableTeachers->item(row, 1) ||
+        !ui->tableTeachers->item(row, 2)) {
+        QMessageBox::warning(this, "Klaida", "Nepavyko nuskaityti duomenų.");
+        return;
+    }
+
     QString curFirst = ui->tableTeachers->item(row, 0)->text();
     QString curLast  = ui->tableTeachers->item(row, 1)->text();
     QString curSubject = ui->tableTeachers->item(row, 2)->text();
@@ -197,7 +203,6 @@ void TeachersDialog::on_btnDelete_clicked()
     refreshTable();
 }
 
-// NAUJA: helper funkcija gauti DB ID
 int TeachersDialog::currentTeacherId() const
 {
     if (!ui || !ui->tableTeachers)
@@ -211,5 +216,21 @@ int TeachersDialog::currentTeacherId() const
     if (!item)
         return -1;
 
-    return item->data(Qt::UserRole).toInt();
+    int id = item->data(Qt::UserRole).toInt();
+
+    qDebug() << "currentTeacherId: row =" << row << ", id =" << id;
+
+    return id;
+}
+
+void TeachersDialog::applyRolePermissions()
+{
+    const bool isAdmin =
+        role_.trimmed().compare("Admin", Qt::CaseInsensitive) == 0;
+
+    if (!isAdmin) {
+        ui->btnAdd->setVisible(false);
+        ui->btnEdit->setVisible(false);
+        ui->btnDelete->setVisible(false);
+    }
 }

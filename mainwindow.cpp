@@ -33,7 +33,6 @@ MainWindow::~MainWindow()
 void MainWindow::setupMenusForRole()
 {
     if (role_ == "Admin") {
-        // Admin viską mato – nieko neslepiam.
         return;
     }
 

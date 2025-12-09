@@ -14,41 +14,31 @@
    <string>Studentai</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
-   <item row="2" column="1">
-    <widget class="QPushButton" name="btnEdit">
-     <property name="text">
-      <string>Redaguoti</string>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="0">
-    <widget class="QPushButton" name="btnAdd">
-     <property name="text">
-      <string>Pridėti</string>
-     </property>
-    </widget>
-   </item>
-   <item row="0" column="1" colspan="2">
-    <widget class="QLineEdit" name="editSearch"/>
-   </item>
-   <item row="1" column="0" colspan="3">
-    <widget class="QTableWidget" name="tableStudents">
-     <property name="columnCount">
-      <number>0</number>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="2">
+   <item row="1" column="2">
     <widget class="QPushButton" name="btnDelete">
      <property name="text">
       <string>Šalinti</string>
      </property>
     </widget>
    </item>
-   <item row="0" column="0">
-    <widget class="QLabel" name="label">
+   <item row="1" column="0">
+    <widget class="QPushButton" name="btnAdd">
      <property name="text">
-      <string>                                   Paieška:</string>
+      <string>Pridėti</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QPushButton" name="btnEdit">
+     <property name="text">
+      <string>Redaguoti</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0" colspan="3">
+    <widget class="QTableWidget" name="tableStudents">
+     <property name="columnCount">
+      <number>0</number>
      </property>
     </widget>
    </item>

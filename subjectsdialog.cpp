@@ -57,7 +57,6 @@ void SubjectsDialog::on_btnAdd_clicked()
 {
     bool ok = false;
 
-    // 1. Pavadinimas
     QString name = QInputDialog::getText(
         this,
         "Naujas dalykas",

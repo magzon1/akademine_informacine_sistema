@@ -55,14 +55,18 @@ void StudentsDialog::refreshTable()
 {
     ui->tableStudents->setRowCount(0);
 
-    QSqlQuery q("SELECT first_name, last_name, group_name FROM students");
+    QSqlQuery q("SELECT id, first_name, last_name, group_name FROM students");
     int row = 0;
 
     while (q.next()) {
         ui->tableStudents->insertRow(row);
-        ui->tableStudents->setItem(row, 0, new QTableWidgetItem(q.value(0).toString()));
-        ui->tableStudents->setItem(row, 1, new QTableWidgetItem(q.value(1).toString()));
-        ui->tableStudents->setItem(row, 2, new QTableWidgetItem(q.value(2).toString()));
+
+        QTableWidgetItem *firstItem = new QTableWidgetItem(q.value(1).toString());
+        firstItem->setData(Qt::UserRole, q.value(0).toInt());  // сохраняем ID
+
+        ui->tableStudents->setItem(row, 0, firstItem);
+        ui->tableStudents->setItem(row, 1, new QTableWidgetItem(q.value(2).toString()));
+        ui->tableStudents->setItem(row, 2, new QTableWidgetItem(q.value(3).toString()));
         ++row;
     }
 }
@@ -151,7 +155,7 @@ void StudentsDialog::on_btnEdit_clicked()
     q.bindValue(":f", first.trimmed());
     q.bindValue(":l", last.trimmed());
     q.bindValue(":g", group.trimmed());
-    q.bindValue(":id", id);
+    q.bindValue(":id", id);  // теперь использует правильный ID
 
     if (!q.exec()) {
         QMessageBox::warning(this, "Klaida",
@@ -203,11 +207,11 @@ int StudentsDialog::currentStudentId() const
     if (row < 0)
         return -1;
 
-    return row;
-}
+    // ИЗМЕНЕНО: теперь берём реальный ID из UserRole
+    QTableWidgetItem *item = ui->tableStudents->item(row, 0);
+    if (!item)
+        return -1;
 
-void StudentsDialog::onSearchTextChanged()
-{
-    refreshTable();
+    return item->data(Qt::UserRole).toInt();
 }
 

@@ -14,8 +14,6 @@
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHeaderView>
-#include <QtWidgets/QLabel>
-#include <QtWidgets/QLineEdit>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QTableWidget>
 
@@ -25,12 +23,10 @@ class Ui_StudentsDialog
 {
 public:
     QGridLayout *gridLayout;
-    QPushButton *btnEdit;
-    QPushButton *btnAdd;
-    QLineEdit *editSearch;
-    QTableWidget *tableStudents;
     QPushButton *btnDelete;
-    QLabel *label;
+    QPushButton *btnAdd;
+    QPushButton *btnEdit;
+    QTableWidget *tableStudents;
 
     void setupUi(QDialog *StudentsDialog)
     {
@@ -39,36 +35,26 @@ public:
         StudentsDialog->resize(608, 530);
         gridLayout = new QGridLayout(StudentsDialog);
         gridLayout->setObjectName("gridLayout");
-        btnEdit = new QPushButton(StudentsDialog);
-        btnEdit->setObjectName("btnEdit");
+        btnDelete = new QPushButton(StudentsDialog);
+        btnDelete->setObjectName("btnDelete");
 
-        gridLayout->addWidget(btnEdit, 2, 1, 1, 1);
+        gridLayout->addWidget(btnDelete, 1, 2, 1, 1);
 
         btnAdd = new QPushButton(StudentsDialog);
         btnAdd->setObjectName("btnAdd");
 
-        gridLayout->addWidget(btnAdd, 2, 0, 1, 1);
+        gridLayout->addWidget(btnAdd, 1, 0, 1, 1);
 
-        editSearch = new QLineEdit(StudentsDialog);
-        editSearch->setObjectName("editSearch");
+        btnEdit = new QPushButton(StudentsDialog);
+        btnEdit->setObjectName("btnEdit");
 
-        gridLayout->addWidget(editSearch, 0, 1, 1, 2);
+        gridLayout->addWidget(btnEdit, 1, 1, 1, 1);
 
         tableStudents = new QTableWidget(StudentsDialog);
         tableStudents->setObjectName("tableStudents");
         tableStudents->setColumnCount(0);
 
-        gridLayout->addWidget(tableStudents, 1, 0, 1, 3);
-
-        btnDelete = new QPushButton(StudentsDialog);
-        btnDelete->setObjectName("btnDelete");
-
-        gridLayout->addWidget(btnDelete, 2, 2, 1, 1);
-
-        label = new QLabel(StudentsDialog);
-        label->setObjectName("label");
-
-        gridLayout->addWidget(label, 0, 0, 1, 1);
+        gridLayout->addWidget(tableStudents, 0, 0, 1, 3);
 
 
         retranslateUi(StudentsDialog);
@@ -79,10 +65,9 @@ public:
     void retranslateUi(QDialog *StudentsDialog)
     {
         StudentsDialog->setWindowTitle(QCoreApplication::translate("StudentsDialog", "Studentai", nullptr));
-        btnEdit->setText(QCoreApplication::translate("StudentsDialog", "Redaguoti", nullptr));
-        btnAdd->setText(QCoreApplication::translate("StudentsDialog", "Prid\304\227ti", nullptr));
         btnDelete->setText(QCoreApplication::translate("StudentsDialog", "\305\240alinti", nullptr));
-        label->setText(QCoreApplication::translate("StudentsDialog", "                                   Paie\305\241ka:", nullptr));
+        btnAdd->setText(QCoreApplication::translate("StudentsDialog", "Prid\304\227ti", nullptr));
+        btnEdit->setText(QCoreApplication::translate("StudentsDialog", "Redaguoti", nullptr));
     } // retranslateUi
 
 };
