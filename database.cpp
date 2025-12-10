@@ -8,7 +8,6 @@
 
 bool Database::init()
 {
-    // Atidarome SQLite duomenų bazę
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName("praktika.db");
 
@@ -19,7 +18,6 @@ bool Database::init()
 
     QSqlQuery q;
 
-    // ============== USERS lentelė ==============
     if (!q.exec(
             "CREATE TABLE IF NOT EXISTS users ("
             "    id       INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -32,7 +30,6 @@ bool Database::init()
         return false;
     }
 
-    // ============== STUDENTS lentelė ==============
     if (!q.exec(
             "CREATE TABLE IF NOT EXISTS students ("
             "    id         INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -45,7 +42,6 @@ bool Database::init()
         return false;
     }
 
-    // ============== TEACHERS lentelė ==============
     if (!q.exec(
             "CREATE TABLE IF NOT EXISTS teachers ("
             "    id         INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -58,7 +54,6 @@ bool Database::init()
         return false;
     }
 
-    // ============== GRADES lentelė ==============
     if (!q.exec(
             "CREATE TABLE IF NOT EXISTS grades ("
             "    id      INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -72,7 +67,6 @@ bool Database::init()
         return false;
     }
 
-    // ============== Default vartotojai ==============
     struct UserRow {
         QString username;
         QString password;

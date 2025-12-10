@@ -47,23 +47,29 @@ void GradesDialog::refreshTable()
 {
     ui->tableGrades->setRowCount(0);
 
-    QSqlQuery q("SELECT student, subject, grade FROM grades");
+    QSqlQuery q("SELECT id, student, subject, grade FROM grades");
     int row = 0;
 
     while (q.next()) {
+        int id = q.value(0).toInt();
+        QString student = q.value(1).toString();
+        QString subject = q.value(2).toString();
+        QString grade = q.value(3).toString();
+
         ui->tableGrades->insertRow(row);
-        ui->tableGrades->setItem(row, 0, new QTableWidgetItem(q.value(0).toString()));
-        ui->tableGrades->setItem(row, 1, new QTableWidgetItem(q.value(1).toString()));
-        ui->tableGrades->setItem(row, 2, new QTableWidgetItem(q.value(2).toString()));
+
+        QTableWidgetItem *itemStudent = new QTableWidgetItem(student);
+        QTableWidgetItem *itemSubject = new QTableWidgetItem(subject);
+        QTableWidgetItem *itemGrade = new QTableWidgetItem(grade);
+
+        itemStudent->setData(Qt::UserRole, id);
+
+        ui->tableGrades->setItem(row, 0, itemStudent);
+        ui->tableGrades->setItem(row, 1, itemSubject);
+        ui->tableGrades->setItem(row, 2, itemGrade);
+
         ++row;
     }
-}
-
-
-
-void GradesDialog::onFilterChanged()
-{
-    refreshTable();
 }
 
 void GradesDialog::on_btnAdd_clicked()
@@ -112,7 +118,6 @@ void GradesDialog::on_btnAdd_clicked()
     refreshTable();
 }
 
-
 void GradesDialog::on_btnEdit_clicked()
 {
     int row = ui->tableGrades->currentRow();
@@ -122,14 +127,13 @@ void GradesDialog::on_btnEdit_clicked()
         return;
     }
 
-    // Pasiimam ID iš paslėpto UserRole
     QTableWidgetItem *itemStudent = ui->tableGrades->item(row, 0);
     if (!itemStudent) return;
 
     int id = itemStudent->data(Qt::UserRole).toInt();
     QString curStudent = itemStudent->text();
     QString curSubject = ui->tableGrades->item(row, 1)->text();
-    int curGrade       = ui->tableGrades->item(row, 2)->text().toInt();
+    int curGrade = ui->tableGrades->item(row, 2)->text().toInt();
 
     bool ok1=false, ok2=false, ok3=false;
 
@@ -161,7 +165,7 @@ void GradesDialog::on_btnEdit_clicked()
         "WHERE id = :id");
     q.bindValue(":s",    student.trimmed());
     q.bindValue(":subj", subject.trimmed());
-    q.bindValue(":t",    userName_);   // arba koks pas tave teacher
+    q.bindValue(":t",    userName_);
     q.bindValue(":g",    grade);
     q.bindValue(":id",   id);
 
@@ -210,5 +214,3 @@ void GradesDialog::on_btnDelete_clicked()
 
     refreshTable();
 }
-
-

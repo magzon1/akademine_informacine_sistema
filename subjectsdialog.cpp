@@ -75,7 +75,7 @@ void SubjectsDialog::on_btnAdd_clicked()
         "Dėstytojas:",
         teachersList_,
         0,
-        false,   // neleidžiam įrašyti naujo vardo (tik sąrašas)
+        false,
         &ok
         );
 

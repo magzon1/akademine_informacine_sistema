@@ -207,7 +207,6 @@ int StudentsDialog::currentStudentId() const
     if (row < 0)
         return -1;
 
-    // ИЗМЕНЕНО: теперь берём реальный ID из UserRole
     QTableWidgetItem *item = ui->tableStudents->item(row, 0);
     if (!item)
         return -1;

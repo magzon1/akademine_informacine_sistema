@@ -39,22 +39,19 @@ template <> constexpr inline auto GradesDialog::qt_create_metaobjectdata<qt_meta
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "GradesDialog",
-        "onFilterChanged",
-        "",
         "on_btnAdd_clicked",
+        "",
         "on_btnEdit_clicked",
         "on_btnDelete_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
-        // Slot 'onFilterChanged'
-        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'on_btnAdd_clicked'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_btnEdit_clicked'
-        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_btnDelete_clicked'
-        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -78,10 +75,9 @@ void GradesDialog::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
     auto *_t = static_cast<GradesDialog *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->onFilterChanged(); break;
-        case 1: _t->on_btnAdd_clicked(); break;
-        case 2: _t->on_btnEdit_clicked(); break;
-        case 3: _t->on_btnDelete_clicked(); break;
+        case 0: _t->on_btnAdd_clicked(); break;
+        case 1: _t->on_btnEdit_clicked(); break;
+        case 2: _t->on_btnDelete_clicked(); break;
         default: ;
         }
     }
@@ -107,14 +103,14 @@ int GradesDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 3;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 3)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 4;
+        _id -= 3;
     }
     return _id;
 }

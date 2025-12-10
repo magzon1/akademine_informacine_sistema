@@ -19,9 +19,6 @@ public:
                           QWidget *parent = nullptr);
     ~GradesDialog();
 
-public slots:
-    void onFilterChanged();
-
 private slots:
     void on_btnAdd_clicked();
     void on_btnEdit_clicked();
